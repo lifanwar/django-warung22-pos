@@ -37,19 +37,21 @@
       </div>
 
       <!-- Load Order Button -->
-{% if object %}
-  <form method="GET" action="{% url 'load-order' object.pk %}">
-    <button type="submit"
-      class="w-full bg-pink-600 hover:bg-pink-700 active:bg-pink-800 text-white font-semibold py-3 rounded-xl text-sm transition-all duration-200 shadow-sm hover:shadow-md active:scale-98 touch-manipulation">
-      Load Order
-    </button>
-  </form>
-{% else %}
-  <button
-    class="w-full bg-gray-200 text-gray-400 font-semibold py-3 rounded-xl text-sm cursor-not-allowed">
-    Load Order
-  </button>
-{% endif %}
+      {% if object %}
+        <form method="GET" action="{% url 'load-order' object.pk %}">
+          <button type="submit"
+            class="w-full {% if object.status == 'closed' %}bg-gray-200 text-gray-400 cursor-not-allowed{% else %}bg-pink-600 hover:bg-pink-700 active:bg-pink-800 text-white{% endif %} font-semibold py-3 rounded-xl text-sm transition-all duration-200 shadow-sm hover:shadow-md active:scale-98 touch-manipulation"
+            {% if object.status == 'closed' %}disabled{% endif %}>
+            Load Order
+          </button>
+        </form>
+      {% else %}
+        <button
+          class="w-full bg-gray-200 text-gray-400 font-semibold py-3 rounded-xl text-sm cursor-not-allowed"
+          disabled>
+          Load Order
+        </button>
+      {% endif %}
 
 	</div>
   </div>
